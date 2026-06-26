@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "document": "launch_spec.json",
+
+  "project": {
+    "name": "Overclock Mesh",
+    "symbol": "OVL",
+    "category": "Decentralized Compute Infrastructure",
+    "asset_type": "Hybrid (NFT + FT)",
+    "status": "Draft",
+    "issuer_confirmation_required": true
+  },
+
+  "overview": {
+    "one_sentence":
+      "Overclock Mesh is a proposed decentralized compute infrastructure network that forms immutable hardware identities on HACD while planning a future compute-credit economy.",
+
+    "why_hacd":
+      "HACD provides a durable PoW-native container for immutable infrastructure identities instead of deploying conventional blockchain tokens."
+  },
+
+  "issuance": {
+
+    "formation_model": "Immutable Formation Model",
+
+    "total_hacd_lots": 500,
+
+    "minimum_hacd_per_participant": 1,
+
+    "maximum_lots_per_wallet": 10,
+
+    "stack_cost_per_lot_hac": 0.1,
+
+    "formation_requirements": {
+      "hacd_required": 1,
+      "hac_required": 0.1,
+      "network_fee": "Variable"
+    }
+  },
+
+  "nft": {
+
+    "name": "GRID Node Profile",
+
+    "ticker": "GRID",
+
+    "quantity": 500,
+
+    "distribution": "1 NFT per Infrastructure Lot",
+
+    "purpose":
+      "Immutable hardware identity credential representing a physical bare-metal computing node.",
+
+    "launch_day_capabilities": [
+      "Identity issuance",
+      "Permanent hardware credential",
+      "Formation provenance"
+    ],
+
+    "future_planned_capabilities": [
+      "Node reputation history",
+      "Scheduler eligibility",
+      "Hardware verification metadata",
+      "Infrastructure governance extensions"
+    ]
+  },
+
+  "fungible_asset": {
+
+    "name": "OVL Credits",
+
+    "ticker": "OVL",
+
+    "units_per_lot": 15000,
+
+    "total_supply": 7500000,
+
+    "formation_method":
+      "Generated during Stack formation alongside GRID Node Profile.",
+
+    "intended_future_utility": [
+      "Programmatic compute-time leasing",
+      "Priority execution scheduling",
+      "Infrastructure incentive mechanisms",
+      "Network participation incentives"
+    ],
+
+    "launch_day_utility":
+      "No operational compute marketplace is implied at launch. Utility beyond formation is planned infrastructure subject to future development."
+  },
+
+  "participant_flow": [
+
+    "Acquire eligible HACD",
+
+    "Prepare required HAC for Stack formation",
+
+    "Select eligible HACD",
+
+    "Execute Stack transaction",
+
+    "Receive GRID Node Profile",
+
+    "Receive corresponding OVL Credits",
+
+    "Await future infrastructure releases as announced by issuer"
+  ],
+
+  "formation_reference": {
+
+    "formula":
+      "500 lots × (1 HACD + 0.1 HAC + network fee)",
+
+    "note":
+      "Formation inputs are visible on-chain and do not constitute redemption value, guaranteed backing, or price floor."
+  },
+
+  "launchpad": {
+
+    "phase": "Infrastructure Formation",
+
+    "visibility": "Public",
+
+    "lot_structure": "Equal",
+
+    "claim_method": "HACD Stack",
+
+    "wallet_limit": 10
+  },
+
+  "risk_disclosures": [
+
+    "OVL Credits should not be interpreted as immediately redeemable compute time.",
+
+    "Future marketplace functionality depends on subsequent infrastructure development.",
+
+    "GRID Node Profiles represent identity credentials and should not be interpreted as proof of hardware performance.",
+
+    "No investment return is promised.",
+
+    "No exchange listing is implied.",
+
+    "Launchpad approval remains subject to HACD Labs review."
+  ],
+
+  "roast_mode": {
+
+    "result": "PASS",
+
+    "issues_found": [
+
+      {
+        "severity": "Low",
+        "item": "Future compute leasing",
+        "resolution":
+          "Reworded as planned infrastructure rather than launch-day capability."
+      },
+
+      {
+        "severity": "Low",
+        "item": "Priority execution scheduling",
+        "resolution":
+          "Marked as intended future utility only."
+      },
+
+      {
+        "severity": "None",
+        "item": "Formation language",
+        "resolution":
+          "Uses formation terminology instead of token minting."
+      },
+
+      {
+        "severity": "None",
+        "item": "Financial language",
+        "resolution":
+          "No ROI, floor price, appreciation, yield or investment guarantees detected."
+      }
+    ],
+
+    "overall_assessment":
+      "Project positioning is compliant with infrastructure-first messaging provided future capabilities remain identified as roadmap objectives."
+  },
+
+  "draft_notice":
+    "Issuer confirmation required before Launchpad submission."
+}
+

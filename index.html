@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overclock Mesh // The Sovereign Compute Layer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0A0A0C;
+            letter-spacing: -0.01em;
+        }
+
+        .serif-title {
+            font-family: 'Cinzel', serif;
+        }
+
+        .cursive-accent {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        @keyframes revealUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-reveal {
+            opacity: 0;
+            animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2px solid #0A0A0C;
+            cursor: pointer;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+            background: #E5E5E5;
+        }
+    </style>
+</head>
+<body class="text-[#E5E5E7] min-h-screen flex flex-col justify-between antialiased">
+
+    <header class="border-b border-white/[0.06] bg-[#0A0A0C]/90 backdrop-blur-md px-8 py-6 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span class="text-xs uppercase tracking-[0.3em] font-semibold text-white/50 hidden sm:inline">Protocol</span>
+                <span class="text-sm tracking-[0.2em] uppercase font-medium text-white serif-title">Overclock Mesh</span>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="text-[10px] uppercase tracking-[0.15em] text-white/40 border border-white/10 px-3 py-1 font-medium rounded-full hidden md:inline-block">
+                    Incubator Prototype Framework
+                </div>
+                <button 
+                    id="walletBtn"
+                    onclick="toggleWallet()"
+                    class="text-[11px] uppercase tracking-[0.2em] font-medium border border-white/80 bg-white text-black hover:bg-transparent hover:text-white px-5 py-2 rounded-full transition-all duration-300 ease-out"
+                >
+                    Connect Wallet
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full my-auto z-10">
+        
+        <div class="lg:col-span-5 flex flex-col justify-between h-full animate-reveal stagger-1">
+            <div>
+                <h1 class="text-3xl font-light tracking-wide text-white serif-title mb-3">
+                    Infrastructure <br>
+                    <span class="cursive-accent font-normal tracking-normal normal-case text-white/70 text-4xl">allocation configuration</span>
+                </h1>
+                <p class="text-sm text-white/40 leading-relaxed font-light pr-4 mb-8">
+                    An elegant architecture layer balancing raw computational capacity mapping with structural token scarcity controls.
+                </p>
+
+                <div class="border border-white/[0.08] bg-white/[0.02] p-6 rounded-2xl mb-8 relative">
+                    <div class="flex justify-between items-baseline mb-4">
+                        <span class="text-xs tracking-[0.15em] uppercase text-white/50 font-medium">Target Allocation Lots</span>
+                        <span id="lotDisplay" class="text-4xl font-light text-white serif-title transition-all duration-300">1</span>
+                    </div>
+                    
+                    <input 
+                        type="range" 
+                        id="lotSlider" 
+                        min="1" 
+                        max="10" 
+                        value="1" 
+                        class="w-full h-[2px] bg-white/10 rounded-lg appearance-none cursor-pointer accent-white transition-all duration-300"
+                        oninput="updateSimulation()"
+                    >
+                    
+                    <div class="flex justify-between text-[10px] tracking-widest text-white/30 uppercase mt-4">
+                        <span>Floor // 1 Lot</span>
+                        <span>Ceiling // 10 Lots</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-[10px] uppercase font-bold text-white/40 tracking-[0.2em] mb-4 flex items-center">
+                    Required Layer-1 Asset Commitments
+                </h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="border border-white/[0.06] bg-white/[0.01] p-5 rounded-xl transition-all duration-500 hover:border-white/20">
+                        <div class="text-[9px] text-white/40 mb-2 font-bold tracking-[0.15em] uppercase">HACD Proof Asset</div>
+                        <div id="hacdCost" class="text-xl font-medium text-white serif-title">1 <span class="text-xs font-sans text-white/30 font-light">HACD</span></div>
+                    </div>
+                    <div class="border border-white/[0.06] bg-white/[0.01] p-5 rounded-xl transition-all duration-500 hover:border-white/20">
+                        <div class="text-[9px] text-white/40 mb-2 font-bold tracking-[0.15em] uppercase">HAC Treasury Burn</div>
+                        <div id="hacCost" class="text-xl font-medium text-white serif-title">0.1 <span class="text-xs font-sans text-white/30 font-light">HAC</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6 w-full animate-reveal stagger-2">
+            <div class="border border-white/[0.08] bg-white/[0.02] p-8 rounded-2xl">
+                <h2 class="text-sm uppercase tracking-[0.2em] font-semibold text-white/60 mb-6 flex items-center">
+                    Simulated Multiclass Asset Yield
+                </h2>
+                
+                <div class="space-y-4">
+                    <div class="border border-white/[0.06] bg-[#0E0E12] p-6 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 transition-all duration-500 hover:border-white/10" id="nftCard">
+                        <div>
+                            <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/60 font-medium uppercase tracking-[0.15em]">Provenance Credential</span>
+                            <h3 class="text-base font-semibold tracking-wide text-white mt-2 serif-title">$GRID Passport Profile <span class="font-sans font-light text-xs text-white/40 ml-1">NFT</span></h3>
+                            <p class="text-xs text-white/40 mt-1.5 max-w-sm leading-relaxed">
+                                A unique on-chain cryptographic asset establishing verified hardware routing identities on secure computation clusters.
+                            </p>
+                        </div>
+                        <div class="text-right w-full sm:w-auto border-t border-white/5 sm:border-t-0 pt-4 sm:pt-0">
+                            <div id="nftYield" class="text-4xl font-light text-white serif-title transition-all duration-500">1</div>
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-white/30">Certificate</span>
+                        </div>
+                    </div>
+
+                    <div class="border border-white/[0.06] bg-[#0E0E12] p-6 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 transition-all duration-500 hover:border-white/10" id="ftCard">
+                        <div>
+                            <span class="text-[9px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/60 font-medium uppercase tracking-[0.15em]">Settlement Medium</span>
+                            <h3 class="text-base font-semibold tracking-wide text-white mt-2 serif-title">$OVL Utility Credits <span class="font-sans font-light text-xs text-white/40 ml-1">FT</span></h3>
+                            <p class="text-xs text-white/40 mt-1.5 max-w-sm leading-relaxed">
+                                Fractional cluster bookkeeping tokens designed for future programmatic runtime allocations and scheduling weights.
+                            </p>
+                        </div>
+                        <div class="text-right w-full sm:w-auto border-t border-white/5 sm:border-t-0 pt-4 sm:pt-0">
+                            <div id="ftYield" class="text-4xl font-light text-white serif-title transition-all duration-500">15,000</div>
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-white/30">Fungible Units</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-white/[0.04] bg-white/[0.01] p-5 rounded-xl animate-reveal stagger-3">
+                <div class="flex flex-col space-y-2">
+                    <span class="text-xs font-medium text-white/50 tracking-[0.25em] uppercase serif-title">Note //</span>
+                    <p class="text-xs text-white/40 leading-relaxed font-light">
+                        This environment provides an isolated architectural modeling utility for the Overclock Mesh dual-token pipeline. Live runtime nodes, distributed execution sandboxes, and virtualized physical cluster pools remain subject to subsequent engineering validation phases and foundational protocol network initialization layers.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-white/[0.05] bg-[#0A0A0C] px-8 py-6 text-center text-[10px] tracking-[0.25em] text-white/30 uppercase font-medium">
+        Secured Via Proof-Of-Work Registry // Sovereign Systems © 2026
+    </footer>
+
+    <script>
+        let isConnected = false;
+
+        function toggleWallet() {
+            const btn = document.getElementById('walletBtn');
+            isConnected = !isConnected;
+            
+            if(isConnected) {
+                btn.innerText = "0x8F...39A2";
+                btn.classList.replace('bg-white', 'bg-transparent');
+                btn.classList.replace('text-black', 'text-white/80');
+                btn.classList.add('border-white/20');
+            } else {
+                btn.innerText = "Connect Wallet";
+                btn.classList.replace('bg-transparent', 'bg-white');
+                btn.classList.replace('text-white/80', 'text-black');
+                btn.classList.remove('border-white/20');
+            }
+        }
+
+        function updateSimulation() {
+            const slider = document.getElementById('lotSlider');
+            const lotCount = parseInt(slider.value);
+            
+            const hacdBasis = 1;
+            const hacBasis = 0.1;
+            const ftBasis = 15000;
+            const nftBasis = 1;
+
+            const totalHacd = lotCount * hacdBasis;
+            const totalHac = (lotCount * hacBasis).toFixed(1);
+            const totalFt = (lotCount * ftBasis).toLocaleString();
+            const totalNft = lotCount * nftBasis;
+
+            const display = document.getElementById('lotDisplay');
+            const nftField = document.getElementById('nftYield');
+            const ftField = document.getElementById('ftYield');
+
+            const popAnimation = [
+                { transform: 'scale(1)', filter: 'blur(0px)' },
+                { transform: 'scale(1.04)', filter: 'blur(0.5px)', color: '#FFFFFF' },
+                { transform: 'scale(1)' },
+            ];
+            const animationTiming = { duration: 350, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' };
+
+            if(display.innerText != lotCount) {
+                display.animate(popAnimation, animationTiming);
+                nftField.animate(popAnimation, animationTiming);
+                ftField.animate(popAnimation, animationTiming);
+            }
+
+            display.innerText = lotCount;
+            document.getElementById('hacdCost').innerHTML = `${totalHacd} <span class="text-xs font-sans text-white/30 font-light">HACD</span>`;
+            document.getElementById('hacCost').innerHTML = `${totalHac} <span class="text-xs font-sans text-white/30 font-light">HAC</span>`;
+            nftField.innerText = totalNft;
+            ftField.innerText = totalFt;
+
+            const nftCard = document.getElementById('nftCard');
+            const ftCard = document.getElementById('ftCard');
+            if(lotCount > 5) {
+                nftCard.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                ftCard.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+            } else {
+                nftCard.style.borderColor = 'rgba(255, 255, 255, 0.06)';
+                ftCard.style.borderColor = 'rgba(255, 255, 255, 0.06)';
+            }
+        }
+        
+        updateSimulation();
+    </script>
+</body>
+</html>
